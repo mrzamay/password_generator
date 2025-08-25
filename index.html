@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Password Creator</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* по вертикали */
+            align-items: center;     /* по горизонтали */
+            height: 100vh;
+            margin: 0;
+            padding: 10px;
+            font-family: Arial, sans-serif;
+        }
+
+        input {
+            margin: 5px 0;
+        }
+
+        #rangeValue {
+            margin-top: 5px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        form {
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+<form action="handler.php" method="get">
+<div>Длина пароля:</div>
+<input type="range" min="6" max="32" step="1" value="6" id="range" name="range">
+<div id="rangeValue">6</div>
+    <label><input type="checkbox" id="numbers" name="numbers"> Использовать числа</label><br>
+    <label><input type="checkbox" id="bigChars" name="bigChars"> Использовать прописные латинские буквы (A-Z)</label><br>
+    <label><input type="checkbox" id="smallChars" name="smallChars"> Использовать строчные латинские буквы (a-z)</label><br>
+    <label><input type="checkbox" id="special" name="special"> Использовать специальные символы (например, !@#$%^&*)</label><br>
+    <button type="submit">Send</button>
+</form>
+
+<script>
+    let range = document.getElementById("range");
+    let rangeValue = document.getElementById("rangeValue");
+
+    range.addEventListener("input", function () {
+        rangeValue.textContent = range.value;
+    });
+</script>
+</body>
+</html>
